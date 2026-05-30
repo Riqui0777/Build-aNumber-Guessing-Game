@@ -2,7 +2,7 @@
 
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 
-RAND=$(($RANDOM % 1000))
+RAND=$(( 1 + $RANDOM % 1001 ))
 
 echo "Enter your username: "
 read NAME
@@ -21,3 +21,21 @@ fi
 
 echo "Guess the secret number between 1 and 1000:"
 read NUM
+
+INTENTOS=0
+
+while [[ $NUM != $RAND && $NUM != 9999 ]]
+do
+  if [[ $NUM > $RAND ]]
+  then
+    INTENTOS=$(( INTENTOS + 1 ))
+    echo "It's lower than that, guess again:"
+    read NUM
+  else
+    INTENTOS=$(( INTENTOS + 1 ))
+    echo "It's higher than that, guess again:"
+    read NUM
+  fi
+done
+
+echo "You guessed it in '$INTENTOS' tries. The secret number was '$RAND'. Nice job!"
